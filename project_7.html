@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Habits vs Academic Performance - Jackson Harty</title>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 40px;
+            background: #efefef;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        section {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0px 0px 6px rgba(0,0,0,0.15);
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            margin-bottom: 5px;
+        }
+
+        /* EXACT same black fetch-text box as the SpaCy project */
+        .code-container {
+            background: #1e1e1e;
+            color: #fff;
+            padding: 18px;
+            border-radius: 8px;
+            margin-top: 12px;
+            font-size: 14px;
+            white-space: pre-wrap;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Student Habits vs Academic Performance</h1>
+        <hr>
+        <p><strong>By Jackson Harty</strong></p>
+    </header>
+
+    <!-- ABOUT SECTION -->
+    <section>
+        <h2>About This Project</h2>
+        <p>
+            This project analyzes lifestyle habits—such as study patterns, sleep, exercise, and
+            technology use—and compares them to academic performance. Using a dataset from Kaggle 
+            with 1,000 students, the project includes data cleaning, statistical summaries, and 
+            comparisons between different study-hour groups and exam scores.
+        </p>
+    </section>
+
+    <!-- SAMPLE CODE SECTION -->
+    <section>
+        <h2>Sample Code</h2>
+        <p>Here is a shortened version of the Python used for the analysis:</p>
+
+        <div class="code-container">
+import kagglehub
+from kagglehub import KaggleDatasetAdapter
+
+df = kagglehub.load_dataset(
+    KaggleDatasetAdapter.PANDAS,
+    "jayaantanaath/student-habits-vs-academic-performance",
+    "student_habits_performance.csv"
+)
+
+df.dropna(subset=['parental_education_level'], inplace=True)
+
+avg_hours = df['study_hours_per_day'].mean()
+most_hours = df[df['study_hours_per_day'] == df['study_hours_per_day'].max()]
+
+over_6 = df[df['study_hours_per_day'] > 6]
+pct_over_6 = (len(over_6) / len(df)) * 100
+
+avg_more_5 = df[df['study_hours_per_day'] > 5]['exam_score'].mean()
+avg_less_5 = df[df['study_hours_per_day'] <= 5]['exam_score'].mean()
+
+print(avg_hours, pct_over_6)
+print(avg_more_5, avg_less_5)
+        </div>
+    </section>
+
+</body>
+</html>
+
+

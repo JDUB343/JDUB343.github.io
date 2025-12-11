@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project 5 – Advanced Text Analysis with SpaCy</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            line-height: 1.6;
+            background-color: #f8f8f8;
+        }
+        h1, h2, h3 {
+            color: #333;
+        }
+        pre {
+            background: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+        }
+        code { font-family: Consolas, monospace; }
+        .section {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Project 5: Advanced Text Analysis with SpaCy</h1>
+
+    <!-- About Section -->
+    <div class="section">
+        <h2>About This Project</h2>
+        <p>
+            This project demonstrates how to perform advanced text analysis using Python, SpaCy, 
+            and natural language processing techniques. It compares raw word frequency analysis 
+            with improved results obtained after applying text pre-processing steps such as 
+            lowercasing, stop-word removal, lemmatization, and filtering out punctuation and 
+            numeric tokens.
+        </p>
+        <p>
+            The project uses text from Project Gutenberg and includes custom Python functions for:
+        </p>
+        <ul>
+            <li>Fetching and caching online text</li>
+            <li>Displaying dataset statistics</li>
+            <li>Counting raw word frequencies</li>
+            <li>Tokenizing and normalizing words using SpaCy</li>
+            <li>Building word-frequency dictionaries from cleaned tokens</li>
+            <li>Displaying the top most frequent meaningful words</li>
+        </ul>
+        <p>
+            The goal is to understand how proper NLP pre-processing improves the quality of 
+            text analysis and helps reveal the meaningful patterns hidden in literary data.
+        </p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="section">
+        <h2>Overview</h2>
+        <p>
+            In this project, we enhance text analysis techniques by applying proper data
+            pre-processing to extract meaningful information from literary texts. We work with
+            chapters from <em>Pride and Prejudice</em> and use SpaCy to normalize and analyze text.
+        </p>
+
+        <h2>Objectives</h2>
+        <ul>
+            <li>Apply text pre-processing to extract meaningful words</li>
+            <li>Use SpaCy for tokenization, lemmatization, and stop-word removal</li>
+            <li>Identify the top 15 most frequent meaningful words</li>
+            <li>Compare raw vs. cleaned text analysis</li>
+            <li>Apply techniques to a text of your choice</li>
+        </ul>
+    </div>
+
+    <!-- Code Section -->
+    <div class="section">
+        <h2>Python Code</h2>
+
+        <h3>Fetching Text</h3>
+        <pre><code>def fetch_text(raw_url):
+    import requests
+    from pathlib import Path
+    import hashlib
+
+    CACHE_DIR = Path("cs_110_content/text_cache")
+    CACHE_DIR.mkdir(parents=True, exist_ok=True)
+
+    def _url_to_filename(url):
+        url_hash = hashlib.sha1(url.encode("utf-8")).hexdigest()[:12]
+        return CACHE_DIR / f"{url_hash}.txt"
+
+    cache_path = _url_to_filename(raw_url)
+
+    SUCCESS_MSG = "✅ Text fetched."
+    FAILURE_MSG = "❌ Failed to fetch text."
+    try:
+        if not cache_path.exists():
+            response = requests.get(raw_url, timeout=10)
+            response.raise_for_status()
+            text_data = response.text
+            cache_path.write_text(text_data, encoding="utf-8")
+        print(SUCCESS_MSG)
+        return cache_path.read_text(encoding="utf-8")
+
+    except Exception as e:
+        print(FAILURE_MSG)
+        print(f"Error: {e}")
+        return ""</code></pre>
+
+        <h3>Basic Text Statistics</h3>
+        <pre><code>def print_text_stats(text):
+    num_chars = len(text)
+
+    lines = text.splitlines()
+    num_lines = len(lines)
+
+    num_words = 0
+    for line in lines:
+        words_in_line = line.split()
+        num_words += len(words_in_line)
+
+    print(f"Number of characters: {num_chars}")
+    print(f"Number of lines: {num_lines}")
+    print(f"Number of words: {num_words}")</code></pre>
+
+        <h3>Word Frequency (Raw Text)</h3>
+        <pre><code>def get_word_counts(text):
+    word_counts = {}
+    for line in text.splitlines():
+        for word in line.split():
+            word = word.lower()
+            word_counts[word] = word_counts.get(word, 0) + 1
+    return word_counts</code></pre>
+
+        <h3>Top 10 Frequent Words</h3>
+        <pre><code>def print_top_10_frequent_words(text):
+    word_counts = get_word_counts(text)
+    sorted_word_counts = dict(sorted(word_counts.items(), key=lambda item: item[1], reverse=True))
+    for word, count in list(sorted_word_counts.items())[:10]:
+        print(f"{word}: {count}")</code></pre>
+
+        <h3>SpaCy Pre-processing</h3>
+        <pre><code>import spacy
+nlp = spacy.load('en_core_web_sm')
+
+def word_tokenization_normalization(text):
+    text = text.lower()
+    doc = nlp(text)
+    words_normalized = []
+    for word in doc:
+        if word.text != '\n' \
+        and not word.is_stop \
+        and not word.is_punct \
+        and not word.like_num \
+        and len(word.text.strip()) > 2:
+            words_normalized.append(word.lemma_)
+    return words_normalized</code></pre>
+
+        <h3>Create Word Frequency Dictionary</h3>
+        <pre><code>def create_word_frequency_dict(meaningful_words_list):
+    word_frequency = {}
+    for word in meaningful_words_list:
+        word_frequency[word] = word_frequency.get(word, 0) + 1
+    return word_frequency</code></pre>
+
+        <h3>Print Top Meaningful Words</h3>
+        <pre><code>def print_top_words(word_dict, n=15):
+    sorted_words = sorted(word_dict.items(), key=lambda x: x[1], reverse=True)
+    for word, count in sorted_words[:n]:
+        print(f"{word}: {count}")</code></pre>
+
+    </div>
+
+</body>
+</html>

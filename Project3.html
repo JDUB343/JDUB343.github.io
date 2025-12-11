@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turtle Scene Project - Jackson Harty</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>Turtle Scene Project</h1>
+        <hr>
+        <p>By Jackson Harty</p>
+    </header>
+
+    <!-- Summary Section -->
+    <section>
+        <h2>Summary</h2>
+        <p>
+            This project uses Python's Turtle graphics library to draw a relaxing outdoor scene.
+            It demonstrates the use of functions, geometric shapes, angles, and layering to build a
+            complete illustration using Turtle.
+        </p>
+    </section>
+
+    <!-- Sample Code Section -->
+    <section>
+        <h2>Sample Code</h2>
+        <p>This is a snippet of the code used:</p>
+
+        <!-- SpaCy-style code container -->
+        <div class="code-container">
+            <pre><code>
+# Simple V-shaped bird 
+def draw_bird(t, size=20, color='black'):
+    t.pencolor(color)
+    t.pensize(2)
+
+    # Left wing
+    t.setheading(20)
+    t.forward(size)
+    t.backward(size)
+
+    # Right wing
+    t.setheading(160)
+    t.forward(size)
+    t.backward(size)
+
+    t.setheading(0)
+            </code></pre>
+        </div>
+    </section>
+
+    <!-- Photo Section at Bottom -->
+    <section>
+        <h2>My Turtle Scene (PNG)</h2>
+        <p>Replace the file name below with the name of your .png file:</p>
+
+        <!-- Photo -->
+        <img src="TurtleIMG.png" alt="Turtle Scene"
+             style="max-width: 500px; border: 2px solid #ccc; margin-top: 10px;">
+        <!-- END -->
+
+        <p style="color: gray; font-size: 0.9em;">
+        </p>
+
+    </section>
+
+</body>
+</html>
+
